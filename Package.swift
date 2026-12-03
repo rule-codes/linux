@@ -39,7 +39,7 @@ let package = Package(
     ],
     dependencies: [
         .package(
-            url: "https://github.com/rule-codes/linux-standard",
+            url: "https://github.com/rule-codes/linux-kernel",
             branch: "main",
             traits: [.trait(name: "Loader", condition: .when(traits: ["Loader"]))]
         ),
@@ -63,62 +63,62 @@ let package = Package(
         .target(
             name: "Linux Kernel File",
             dependencies: [
-                .product(name: "Linux Kernel File Standard", package: "linux-standard"),
+                .product(name: "Linux Kernel File Standard", package: "linux-kernel"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
             ]
         ),
         .target(
             name: "Linux Kernel Pipe",
             dependencies: [
-                .product(name: "Linux Kernel Pipe Standard", package: "linux-standard")
+                .product(name: "Linux Kernel Pipe Standard", package: "linux-kernel")
             ]
         ),
         .target(
             name: "Linux Kernel Socket",
             dependencies: [
-                .product(name: "Linux Kernel Socket Standard", package: "linux-standard")
+                .product(name: "Linux Kernel Socket Standard", package: "linux-kernel")
             ]
         ),
         .target(
             name: "Linux Kernel Memory",
             dependencies: [
-                .product(name: "Linux Kernel Memory Standard", package: "linux-standard")
+                .product(name: "Linux Kernel Memory Standard", package: "linux-kernel")
             ]
         ),
         .target(
             name: "Linux Kernel Descriptor",
             dependencies: [
-                .product(name: "Linux Kernel Descriptor Standard", package: "linux-standard")
+                .product(name: "Linux Kernel Descriptor Standard", package: "linux-kernel")
             ]
         ),
         .target(
             name: "Linux Kernel Futex",
             dependencies: [
-                .product(name: "Linux Kernel Futex Standard", package: "linux-standard")
+                .product(name: "Linux Kernel Futex Standard", package: "linux-kernel")
             ]
         ),
         .target(
             name: "Linux Kernel System",
             dependencies: [
-                .product(name: "Linux Kernel System Standard", package: "linux-standard")
+                .product(name: "Linux Kernel System Standard", package: "linux-kernel")
             ]
         ),
         .target(
             name: "Linux Kernel Event",
             dependencies: [
-                .product(name: "Linux Kernel Event Standard", package: "linux-standard")
+                .product(name: "Linux Kernel Event Standard", package: "linux-kernel")
             ]
         ),
         .target(
             name: "Linux Kernel IO",
             dependencies: [
-                .product(name: "Linux Kernel IO Standard", package: "linux-standard")
+                .product(name: "Linux Kernel IO Standard", package: "linux-kernel")
             ]
         ),
         .target(
             name: "Linux Kernel IO Uring",
             dependencies: [
-                .product(name: "Linux Kernel IO Uring Standard", package: "linux-standard"),
+                .product(name: "Linux Kernel IO Uring Standard", package: "linux-kernel"),
                 .product(name: "ISO 9945 Kernel Environment", package: "iso-9945"),
                 .product(name: "POSIX Kernel", package: "posix"),
             ]
@@ -127,7 +127,7 @@ let package = Package(
         .target(
             name: "Linux Kernel Process",
             dependencies: [
-                .product(name: "Linux Kernel Process Standard", package: "linux-standard"),
+                .product(name: "Linux Kernel Process Standard", package: "linux-kernel"),
                 .product(name: "ISO 9945 Core", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
                 .product(name: "Error", package: "error"),
@@ -137,7 +137,7 @@ let package = Package(
             name: "Linux Kernel Thread",
             dependencies: [
                 .target(name: "Linux Kernel Process"),
-                .product(name: "Linux Kernel System Standard", package: "linux-standard"),
+                .product(name: "Linux Kernel System Standard", package: "linux-kernel"),
                 .product(name: "ISO 9945 Kernel Thread", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel System", package: "iso-9945"),
                 .product(name: "Error", package: "error"),
@@ -146,7 +146,7 @@ let package = Package(
         .target(
             name: "Linux Kernel Random",
             dependencies: [
-                .product(name: "Linux Kernel System Standard", package: "linux-standard"),
+                .product(name: "Linux Kernel System Standard", package: "linux-kernel"),
                 .product(name: "Random", package: "random"),
             ]
         ),
@@ -178,21 +178,21 @@ let package = Package(
         .target(
             name: "Linux Loader",
             dependencies: [
-                .product(name: "Linux Loader Standard", package: "linux-standard")
+                .product(name: "Linux Loader Standard", package: "linux-kernel")
             ]
         ),
 
         .target(
             name: "Linux Memory",
             dependencies: [
-                .product(name: "Linux Memory Standard", package: "linux-standard")
+                .product(name: "Linux Memory Standard", package: "linux-kernel")
             ]
         ),
 
         .target(
             name: "Linux System",
             dependencies: [
-                .product(name: "Linux Kernel System Standard", package: "linux-standard")
+                .product(name: "Linux Kernel System Standard", package: "linux-kernel")
             ]
         ),
 
