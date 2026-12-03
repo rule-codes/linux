@@ -128,7 +128,7 @@ let package = Package(
             name: "Linux Kernel Process",
             dependencies: [
                 .product(name: "Linux Kernel Process Standard", package: "linux-kernel"),
-                .product(name: "ISO 9945 Core", package: "iso-9945"),
+                .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
                 .product(name: "Error", package: "error"),
             ]
@@ -170,7 +170,7 @@ let package = Package(
 
                 .product(name: "POSIX Kernel", package: "posix"),
                 .product(name: "ISO 9945 Kernel", package: "iso-9945"),
-                .product(name: "ISO 9945 Core", package: "iso-9945"),
+                .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel Thread", package: "iso-9945"),
             ]
         ),

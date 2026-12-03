@@ -1,6 +1,6 @@
 #if os(Linux)
 
-    public import ISO_9945_Core
+    public import ISO_9945
     @_spi(Syscall) public import Linux_Kernel_IO_Uring_Standard
 
     extension Linux.Kernel.IO.Uring.Target {

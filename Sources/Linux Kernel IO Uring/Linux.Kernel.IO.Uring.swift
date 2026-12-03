@@ -1,6 +1,6 @@
 #if os(Linux)
 
-    public import ISO_9945_Core
+    public import ISO_9945
     public import Linux_Kernel_IO_Uring_Standard
     public import ISO_9945_Kernel_Environment
     import POSIX_Kernel
