@@ -27,7 +27,7 @@ let package = Package(
         .library(name: "Linux Kernel Thread", targets: ["Linux Kernel Thread"]),
         .library(name: "Linux Kernel Random", targets: ["Linux Kernel Random"]),
 
-        .library(name: "Linux Kernel", targets: ["Linux Kernel"]),
+        .library(name: "Linux", targets: ["Linux"]),
 
         .library(name: "Linux Loader", targets: ["Linux Loader"]),
         .library(name: "Linux Memory", targets: ["Linux Memory"]),
@@ -152,7 +152,7 @@ let package = Package(
         ),
 
         .target(
-            name: "Linux Kernel",
+            name: "Linux",
             dependencies: [
                 .target(name: "Linux Kernel File"),
                 .target(name: "Linux Kernel Pipe"),
@@ -199,7 +199,7 @@ let package = Package(
         .target(
             name: "Linux Test Support",
             dependencies: [
-                .target(name: "Linux Kernel"),
+                .target(name: "Linux"),
                 .target(name: "Linux Loader"),
                 .target(name: "Linux System"),
             ],
