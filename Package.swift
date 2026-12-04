@@ -188,7 +188,7 @@ let package = Package(
         .target(
             name: "Linux Memory",
             dependencies: [
-                .product(name: "Linux Kernel", package: "linux-kernel")
+                .product(name: "Linux Kernel Memory Standard", package: "linux-kernel")
             ]
         ),
 

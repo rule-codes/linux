@@ -1,1 +1,1 @@
-@_exported public import Linux_Kernel
+@_exported public import Linux_Kernel_Memory_Standard
