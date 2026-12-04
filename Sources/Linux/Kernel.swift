@@ -14,4 +14,4 @@ public import POSIX_Kernel
 
 public typealias Kernel = POSIX.Kernel
 
-public typealias Linux = Linux_Kernel_System_Standard.Linux
+public typealias Linux = Linux_Kernel.Linux

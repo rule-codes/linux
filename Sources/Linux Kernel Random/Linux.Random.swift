@@ -1,5 +1,7 @@
 #if os(Linux)
 
+    internal import Cardinal
+
     extension Linux {
 
         public typealias Random = Random::Random
@@ -20,7 +22,7 @@
                 )
                 let written: Int
                 do {
-                    written = try unsafe Linux.Kernel.Random.getrandom(remaining)
+                    written = Int(bitPattern: try unsafe Linux.Kernel.Random.getrandom(remaining))
                 } catch {
                     switch error {
                     case .interrupted: continue
