@@ -55,7 +55,7 @@ extension Linux.Process.Map {
                     throw Linux.Process.Error(code: error.code)
                 }
                 if count == 0 { break }
-                bytes.append(contentsOf: unsafe UnsafeRawBufferPointer(rebasing: chunk[..<count]))
+                unsafe bytes.append(contentsOf: UnsafeRawBufferPointer(rebasing: chunk[..<count]))
             }
 
             try self.init(parsing: Swift::String(decoding: bytes, as: UTF8.self))

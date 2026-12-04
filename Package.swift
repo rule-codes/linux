@@ -14,25 +14,12 @@ let package = Package(
     products: [
 
         .library(name: "Linux Kernel File", targets: ["Linux Kernel File"]),
-        .library(name: "Linux Kernel Pipe", targets: ["Linux Kernel Pipe"]),
-        .library(name: "Linux Kernel Socket", targets: ["Linux Kernel Socket"]),
-        .library(name: "Linux Kernel Memory", targets: ["Linux Kernel Memory"]),
-        .library(name: "Linux Kernel Descriptor", targets: ["Linux Kernel Descriptor"]),
-        .library(name: "Linux Kernel Futex", targets: ["Linux Kernel Futex"]),
-        .library(name: "Linux Kernel System", targets: ["Linux Kernel System"]),
-        .library(name: "Linux Kernel Event", targets: ["Linux Kernel Event"]),
-        .library(name: "Linux Kernel IO", targets: ["Linux Kernel IO"]),
         .library(name: "Linux Kernel IO Uring", targets: ["Linux Kernel IO Uring"]),
         .library(name: "Linux Kernel Process", targets: ["Linux Kernel Process"]),
         .library(name: "Linux Kernel Thread", targets: ["Linux Kernel Thread"]),
         .library(name: "Linux Kernel Random", targets: ["Linux Kernel Random"]),
 
         .library(name: "Linux", targets: ["Linux"]),
-
-        .library(name: "Linux Loader", targets: ["Linux Loader"]),
-        .library(name: "Linux Memory", targets: ["Linux Memory"]),
-        .library(name: "Linux System", targets: ["Linux System"]),
-        .library(name: "Linux Test Support", targets: ["Linux Test Support"]),
     ],
     traits: [
         .trait(name: "Loader", description: "Dynamic library loader (dlopen/dlsym)")
@@ -66,54 +53,6 @@ let package = Package(
             dependencies: [
                 .product(name: "Linux Kernel", package: "linux-kernel"),
                 .product(name: "ISO 9945 Kernel File", package: "iso-9945"),
-            ]
-        ),
-        .target(
-            name: "Linux Kernel Pipe",
-            dependencies: [
-                .product(name: "Linux Kernel", package: "linux-kernel")
-            ]
-        ),
-        .target(
-            name: "Linux Kernel Socket",
-            dependencies: [
-                .product(name: "Linux Kernel", package: "linux-kernel")
-            ]
-        ),
-        .target(
-            name: "Linux Kernel Memory",
-            dependencies: [
-                .product(name: "Linux Kernel", package: "linux-kernel")
-            ]
-        ),
-        .target(
-            name: "Linux Kernel Descriptor",
-            dependencies: [
-                .product(name: "Linux Kernel", package: "linux-kernel")
-            ]
-        ),
-        .target(
-            name: "Linux Kernel Futex",
-            dependencies: [
-                .product(name: "Linux Kernel", package: "linux-kernel")
-            ]
-        ),
-        .target(
-            name: "Linux Kernel System",
-            dependencies: [
-                .product(name: "Linux Kernel", package: "linux-kernel")
-            ]
-        ),
-        .target(
-            name: "Linux Kernel Event",
-            dependencies: [
-                .product(name: "Linux Kernel", package: "linux-kernel")
-            ]
-        ),
-        .target(
-            name: "Linux Kernel IO",
-            dependencies: [
-                .product(name: "Linux Kernel", package: "linux-kernel")
             ]
         ),
         .target(
@@ -157,56 +96,19 @@ let package = Package(
             name: "Linux",
             dependencies: [
                 .target(name: "Linux Kernel File"),
-                .target(name: "Linux Kernel Pipe"),
-                .target(name: "Linux Kernel Socket"),
-                .target(name: "Linux Kernel Memory"),
-                .target(name: "Linux Kernel Descriptor"),
-                .target(name: "Linux Kernel Futex"),
-                .target(name: "Linux Kernel System"),
-                .target(name: "Linux Kernel Event"),
-                .target(name: "Linux Kernel IO"),
                 .target(name: "Linux Kernel IO Uring"),
                 .target(name: "Linux Kernel Process"),
                 .target(name: "Linux Kernel Thread"),
                 .target(name: "Linux Kernel Random"),
 
+                .product(name: "Linux Kernel", package: "linux-kernel"),
+                .product(name: "Linux Kernel Loader", package: "linux-kernel"),
+                .product(name: "Linux Kernel Memory Standard", package: "linux-kernel"),
                 .product(name: "POSIX Kernel", package: "posix"),
                 .product(name: "ISO 9945 Kernel", package: "iso-9945"),
                 .product(name: "ISO 9945", package: "iso-9945"),
                 .product(name: "ISO 9945 Kernel Thread", package: "iso-9945"),
             ]
-        ),
-
-        .target(
-            name: "Linux Loader",
-            dependencies: [
-                .product(name: "Linux Kernel", package: "linux-kernel"),
-                .product(name: "Linux Kernel Loader", package: "linux-kernel"),
-            ]
-        ),
-
-        .target(
-            name: "Linux Memory",
-            dependencies: [
-                .product(name: "Linux Kernel Memory Standard", package: "linux-kernel")
-            ]
-        ),
-
-        .target(
-            name: "Linux System",
-            dependencies: [
-                .product(name: "Linux Kernel", package: "linux-kernel")
-            ]
-        ),
-
-        .target(
-            name: "Linux Test Support",
-            dependencies: [
-                .target(name: "Linux"),
-                .target(name: "Linux Loader"),
-                .target(name: "Linux System"),
-            ],
-            path: "Tests/Support"
         ),
 
         .executableTarget(
@@ -218,14 +120,30 @@ let package = Package(
         ),
 
         .testTarget(
-            name: "Linux Kernel Tests",
+            name: "Linux Kernel IO Uring Tests",
+            dependencies: [
+                .target(name: "Linux Kernel IO Uring")
+            ]
+        ),
+        .testTarget(
+            name: "Linux Kernel Process Tests",
+            dependencies: [
+                .target(name: "Linux Kernel Process"),
+                .product(name: "ISO 9945 Kernel Process", package: "iso-9945"),
+            ]
+        ),
+        .testTarget(
+            name: "Linux Kernel Random Tests",
+            dependencies: [
+                .target(name: "Linux Kernel Random")
+            ]
+        ),
+        .testTarget(
+            name: "Linux Kernel Thread Tests",
             dependencies: [
                 .target(name: "linux-thread-stack-fixture"),
-                .target(name: "Linux Kernel Process"),
                 .target(name: "Linux Kernel Thread"),
-                .target(name: "Linux Kernel Random"),
-                .target(name: "Linux Kernel IO Uring"),
-                .target(name: "Linux Test Support"),
+                .product(name: "ISO 9945 Kernel Process", package: "iso-9945"),
             ]
         ),
     ],

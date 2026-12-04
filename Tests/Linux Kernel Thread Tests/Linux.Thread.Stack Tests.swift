@@ -181,7 +181,7 @@ extension `Linux.Thread.Stack Tests`.Test.`Edge Case` {
 
             static var path: String {
                 var buffer = [CChar](repeating: 0, count: 4096)
-                let count = readlink("/proc/self/exe", &buffer, buffer.count)
+                let count = unsafe readlink("/proc/self/exe", &buffer, buffer.count)
                 let executable = String(decoding: buffer.prefix(max(count, 0)).map { UInt8(bitPattern: $0) }, as: UTF8.self)
                 let directory = executable[..<(executable.lastIndex(of: "/") ?? executable.startIndex)]
                 return "\(directory)/linux-thread-stack-fixture"
@@ -191,7 +191,7 @@ extension `Linux.Thread.Stack Tests`.Test.`Edge Case` {
             init?(_ arguments: [String]) {
                 var toChild: [Int32] = [0, 0]
                 var fromChild: [Int32] = [0, 0]
-                guard pipe(&toChild) == 0, pipe(&fromChild) == 0 else { return nil }
+                guard unsafe pipe(&toChild) == 0, unsafe pipe(&fromChild) == 0 else { return nil }
                 // Close-on-exec, so that a later fixture does not inherit these and keep this
                 // fixture's standard input open. The suite is serialized: no fixture starts
                 // between the two calls.
@@ -199,18 +199,18 @@ extension `Linux.Thread.Stack Tests`.Test.`Edge Case` {
                     guard fcntl(descriptor, F_SETFD, FD_CLOEXEC) == 0 else { return nil }
                 }
 
-                var actions = posix_spawn_file_actions_t()
-                posix_spawn_file_actions_init(&actions)
-                defer { posix_spawn_file_actions_destroy(&actions) }
-                posix_spawn_file_actions_adddup2(&actions, toChild[0], 0)
-                posix_spawn_file_actions_adddup2(&actions, fromChild[1], 1)
+                var actions = unsafe posix_spawn_file_actions_t()
+                unsafe posix_spawn_file_actions_init(&actions)
+                defer { unsafe posix_spawn_file_actions_destroy(&actions) }
+                unsafe posix_spawn_file_actions_adddup2(&actions, toChild[0], 0)
+                unsafe posix_spawn_file_actions_adddup2(&actions, fromChild[1], 1)
 
                 let path = Self.path
-                var argv: [UnsafeMutablePointer<CChar>?] = ([path] + arguments).map { strdup($0) } + [nil]
-                defer { argv.forEach { free($0) } }
+                var argv: [UnsafeMutablePointer<CChar>?] = unsafe ([path] + arguments).map { unsafe strdup($0) } + [nil]
+                defer { unsafe argv.forEach { unsafe free($0) } }
 
                 var process: pid_t = 0
-                let result = posix_spawn(&process, path, &actions, nil, &argv, environ)
+                let result = unsafe posix_spawn(&process, path, &actions, nil, &argv, environ)
                 close(toChild[0])
                 close(fromChild[1])
                 guard result == 0 else {
@@ -229,7 +229,7 @@ extension `Linux.Thread.Stack Tests`.Test.`Edge Case` {
                 var bytes: [UInt8] = []
                 var byte: UInt8 = 0
                 while true {
-                    let count = read(output, &byte, 1)
+                    let count = unsafe read(output, &byte, 1)
                     if count < 0 && errno == EINTR { continue }
                     if count <= 0 || byte == UInt8(ascii: "\n") { break }
                     bytes.append(byte)
@@ -242,7 +242,7 @@ extension `Linux.Thread.Stack Tests`.Test.`Edge Case` {
                 close(input)
                 close(output)
                 var status: Int32 = 0
-                while waitpid(process, &status, 0) < 0 && errno == EINTR {}
+                while unsafe waitpid(process, &status, 0) < 0 && errno == EINTR {}
                 return (status & 0x7f) == 0 ? (status >> 8) & 0xff : -1
             }
         }
@@ -302,11 +302,11 @@ extension `Linux.Thread.Stack Tests`.Test.`Edge Case` {
             let page = UInt(sysconf(Int32(_SC_PAGESIZE)))
             let size = 8 * page
             let flags = MAP_PRIVATE | MAP_ANONYMOUS
-            let base = try #require(mmap(nil, Int(size), PROT_READ | PROT_WRITE, flags, -1, 0))
-            try #require(base != MAP_FAILED)
-            defer { munmap(base, Int(size)) }
+            let base = unsafe try #require(mmap(nil, Int(size), PROT_READ | PROT_WRITE, flags, -1, 0))
+            unsafe try #require(base != MAP_FAILED)
+            defer { unsafe munmap(base, Int(size)) }
             // MADV_GUARD_INSTALL, Linux 6.13 and later.
-            guard madvise(base + 2 * Int(page), 2 * Int(page), 102) == 0 else { return }
+            guard unsafe madvise(base + 2 * Int(page), 2 * Int(page), 102) == 0 else { return }
 
             let start = UInt(bitPattern: base)
             let pagemap = try Linux.Process.Pagemap(of: .current)
@@ -343,7 +343,7 @@ extension `Linux.Thread.Stack Tests`.Test.`Edge Case` {
             var target = getpid()
             if getuid() != 0 {
                 var status = stat()
-                guard stat("/proc/1", &status) == 0, status.st_uid != getuid() else { return }
+                guard unsafe stat("/proc/1", &status) == 0, status.st_uid != getuid() else { return }
                 target = 1
             }
             guard let fixture = Tests.Fixture(["denied", "\(target)"]) else {

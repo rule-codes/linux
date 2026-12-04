@@ -1,8 +1,8 @@
 #if os(Linux)
 
-    public import ISO_9945
+    internal import ISO_9945
     public import Linux_Kernel
-    public import ISO_9945_Kernel_Environment
+    internal import ISO_9945_Kernel_Environment
     import POSIX_Kernel
 
     extension Linux.Kernel.IO.Uring {

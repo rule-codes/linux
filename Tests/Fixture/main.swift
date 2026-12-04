@@ -29,9 +29,9 @@
     func descend(_ depth: Int) -> Int {
         guard depth > 0 else { return 0 }
         return withUnsafeTemporaryAllocation(byteCount: 1024, alignment: 16) { frame in
-            frame.initializeMemory(as: UInt8.self, repeating: 0xA5)
+            unsafe frame.initializeMemory(as: UInt8.self, repeating: 0xA5)
             let below = descend(depth - 1)
-            return below &+ Int(frame[depth % 1024])
+            return unsafe below &+ Int(frame[depth % 1024])
         }
     }
 
@@ -48,33 +48,33 @@
     /// The stack of each thread: `nil` lets the C library allocate one of `size` bytes.
     func run(stacks: [UnsafeMutableRawPointer?], size: Int, depth: Int) -> Int32 {
         var started: [Int32] = [0, 0]
-        guard pipe(&started) == 0 else { return 3 }
+        guard unsafe pipe(&started) == 0 else { return 3 }
 
-        var depths = Array(repeating: 0, count: stacks.count)
+        var depths = unsafe Array(repeating: 0, count: stacks.count)
         if !depths.isEmpty { depths[0] = depth }
 
-        for (stack, depth) in zip(stacks, depths) {
+        for unsafe (stack, depth) in unsafe zip(stacks, depths) {
             let start = Start(depth: depth, signal: started[1])
             let result = withUnsafeTemporaryAllocation(of: pthread_attr_t.self, capacity: 1) { storage in
-                guard let attributes = storage.baseAddress, pthread_attr_init(attributes) == 0 else { return Int32(-1) }
-                defer { pthread_attr_destroy(attributes) }
-                if let stack {
-                    guard pthread_attr_setstack(attributes, stack, size) == 0 else { return -1 }
+                guard let attributes = storage.baseAddress, unsafe pthread_attr_init(attributes) == 0 else { return Int32(-1) }
+                defer { unsafe pthread_attr_destroy(attributes) }
+                if let stack = unsafe stack {
+                    guard unsafe pthread_attr_setstack(attributes, stack, size) == 0 else { return -1 }
                 } else {
-                    guard pthread_attr_setstacksize(attributes, size) == 0 else { return -1 }
+                    guard unsafe pthread_attr_setstacksize(attributes, size) == 0 else { return -1 }
                 }
                 var thread: pthread_t = 0
-                return pthread_create(
+                return unsafe pthread_create(
                     &thread,
                     attributes,
                     { argument in
-                        guard let argument else { return nil }
-                        let start = Unmanaged<Start>.fromOpaque(argument).takeRetainedValue()
+                        guard let argument = unsafe argument else { return nil }
+                        let start = unsafe Unmanaged<Start>.fromOpaque(argument).takeRetainedValue()
                         var byte = UInt8(truncatingIfNeeded: descend(start.depth)) | 1
-                        _ = write(start.signal, &byte, 1)
+                        _ = unsafe write(start.signal, &byte, 1)
                         while true { pause() }
                     },
-                    Unmanaged.passRetained(start).toOpaque()
+                    unsafe Unmanaged.passRetained(start).toOpaque()
                 )
             }
             guard result == 0 else { return 3 }
@@ -82,14 +82,14 @@
 
         var byte: UInt8 = 0
         var seen = 0
-        while seen < stacks.count {
-            let result = read(started[0], &byte, 1)
+        while unsafe seen < stacks.count {
+            let result = unsafe read(started[0], &byte, 1)
             if result == 1 { seen += 1 } else if result == 0 || errno != EINTR { return 3 }
         }
 
         say("ready")
         while true {
-            let result = read(0, &byte, 1)
+            let result = unsafe read(0, &byte, 1)
             if result == 0 || (result < 0 && errno != EINTR) { return 0 }
         }
     }
@@ -97,18 +97,18 @@
     func guarded(count: Int, size: Int, depth: Int) -> Int32 {
         let page = Int(sysconf(Int32(_SC_PAGESIZE)))
         let flags = MAP_PRIVATE | MAP_ANONYMOUS | MAP_STACK
-        guard let base = mmap(nil, count * size, PROT_READ | PROT_WRITE, flags, -1, 0), base != MAP_FAILED else {
+        guard let base = unsafe mmap(nil, count * size, PROT_READ | PROT_WRITE, flags, -1, 0), unsafe base != MAP_FAILED else {
             return 3
         }
-        let slots = stride(from: 0, to: count * size, by: size).map { base + $0 }
-        for slot in slots {
+        let slots = unsafe stride(from: 0, to: count * size, by: size).map { unsafe base + $0 }
+        for unsafe slot in unsafe slots {
             // MADV_GUARD_INSTALL, Linux 6.13 and later.
-            guard madvise(slot, page, 102) == 0 else {
+            guard unsafe madvise(slot, page, 102) == 0 else {
                 say("unsupported")
                 return 0
             }
         }
-        return run(stacks: slots.map { $0 + page }, size: size - page, depth: depth)
+        return unsafe run(stacks: slots.map { unsafe $0 + page }, size: size - page, depth: depth)
     }
 
     func denied(_ process: Int32) -> Int32 {
@@ -125,13 +125,13 @@
 
     func say(_ line: String) {
         let text = line + "\n"
-        _ = text.withCString { write(1, $0, strlen($0)) }
+        _ = text.withCString { unsafe write(1, $0, strlen($0)) }
     }
 
     let arguments = CommandLine.arguments
     if arguments.count == 5, let count = Int(arguments[2]), let size = Int(arguments[3]), let depth = Int(arguments[4]) {
         switch arguments[1] {
-        case "stacks": exit(run(stacks: Array(repeating: nil, count: count), size: size, depth: depth))
+        case "stacks": exit(unsafe run(stacks: Array(repeating: nil, count: count), size: size, depth: depth))
         case "guarded": exit(guarded(count: count, size: size, depth: depth))
         default: exit(64)
         }

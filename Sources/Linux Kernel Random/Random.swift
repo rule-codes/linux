@@ -2,26 +2,17 @@
 
     internal import Cardinal
 
-    extension Linux {
-
-        public typealias Random = Random::Random
-    }
-
     extension Random {
 
         /// Fills the buffer, resuming `getrandom(2)` after short reads and signal interruptions.
         public static func fill(
             _ buffer: UnsafeMutableRawBufferPointer
         ) throws(Error) {
-            guard let base = buffer.baseAddress else { return }
             var filled = 0
             while filled < buffer.count {
-                let remaining = unsafe UnsafeMutableRawBufferPointer(
-                    start: base.advanced(by: filled),
-                    count: buffer.count - filled
-                )
+                let remaining = unsafe UnsafeMutableRawBufferPointer(rebasing: buffer[filled...])
                 let written: Int
-                do {
+                do throws(Linux.Kernel.Random.Error) {
                     written = Int(bitPattern: try unsafe Linux.Kernel.Random.getrandom(remaining))
                 } catch {
                     switch error {

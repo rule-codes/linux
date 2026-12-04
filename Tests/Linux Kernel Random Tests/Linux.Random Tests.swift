@@ -82,7 +82,7 @@ extension `Random Tests`.Test.`Edge Case` {
         @Test func `fill with non-empty buffer succeeds`() throws {
             var bytes = [UInt8](repeating: 0, count: 32)
             try bytes.withUnsafeMutableBytes { buffer in
-                try Random.fill(buffer)
+                unsafe try Random.fill(buffer)
             }
 
             let allZero = bytes.allSatisfy { $0 == 0 }
@@ -92,7 +92,7 @@ extension `Random Tests`.Test.`Edge Case` {
         @Test func `fill with empty buffer returns immediately`() throws {
             var bytes = [UInt8]()
             try bytes.withUnsafeMutableBytes { buffer in
-                try Random.fill(buffer)
+                unsafe try Random.fill(buffer)
             }
         }
 
@@ -100,10 +100,10 @@ extension `Random Tests`.Test.`Edge Case` {
             var a = [UInt8](repeating: 0, count: 32)
             var b = [UInt8](repeating: 0, count: 32)
             try a.withUnsafeMutableBytes { buffer in
-                try Random.fill(buffer)
+                unsafe try Random.fill(buffer)
             }
             try b.withUnsafeMutableBytes { buffer in
-                try Random.fill(buffer)
+                unsafe try Random.fill(buffer)
             }
             #expect(a != b)
         }
@@ -111,14 +111,14 @@ extension `Random Tests`.Test.`Edge Case` {
         @Test func `fill single byte succeeds`() throws {
             var bytes = [UInt8](repeating: 0, count: 1)
             try bytes.withUnsafeMutableBytes { buffer in
-                try Random.fill(buffer)
+                unsafe try Random.fill(buffer)
             }
         }
 
         @Test func `fill large buffer succeeds`() throws {
             var bytes = [UInt8](repeating: 0, count: 4096)
             try bytes.withUnsafeMutableBytes { buffer in
-                try Random.fill(buffer)
+                unsafe try Random.fill(buffer)
             }
             let allZero = bytes.allSatisfy { $0 == 0 }
             #expect(!allZero)
