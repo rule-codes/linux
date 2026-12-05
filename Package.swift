@@ -103,7 +103,7 @@ let package = Package(
 
                 .product(name: "Linux Kernel", package: "linux-kernel"),
                 .product(name: "Linux Kernel Loader", package: "linux-kernel"),
-                .product(name: "Linux Kernel Memory Standard", package: "linux-kernel"),
+                // Not "Linux Kernel Memory Standard": its tracker defines malloc and free, so a static link fails (linux-kernel#1).
                 .product(name: "POSIX Kernel", package: "posix"),
                 .product(name: "ISO 9945 Kernel", package: "iso-9945"),
                 .product(name: "ISO 9945", package: "iso-9945"),
