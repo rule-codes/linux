@@ -1,3 +1,2 @@
-public import Linux_Kernel
-
-public typealias Linux = Linux_Kernel::Linux
+/// The namespace of Linux, which linux-kernel and the packages for Linux's interfaces extend.
+public enum Linux {}
