@@ -1,6 +1,0 @@
-description: "Shared root namespace for Linux: the kernel and the interfaces of Linux extend it."
-homepage: "https://rule.codes"
-readme:
-  family: E
-embedded-target: Linux
-class: standard
