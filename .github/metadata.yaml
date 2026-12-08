@@ -3,4 +3,4 @@ homepage: "https://rule.codes"
 readme:
   family: E
 embedded-target: Linux
-layer: standards
+class: standard
