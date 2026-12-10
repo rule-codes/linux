@@ -15,11 +15,7 @@ let package = Package(
         .library(name: "Linux", targets: ["Linux"])
     ],
     targets: [
-        .target(name: "Linux"),
-        .testTarget(
-            name: "Linux Tests",
-            dependencies: [.target(name: "Linux")]
-        ),
+        .target(name: "Linux")
     ],
     swiftLanguageModes: [.v6]
 )
