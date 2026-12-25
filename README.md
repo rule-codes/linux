@@ -1,4 +1,4 @@
-# linux
+# linux-publications
 
 Shared root namespace for Linux.
 
@@ -8,8 +8,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ## Install
 
-- `.package(url: "https://github.com/rule-codes/linux", branch: "main")`
-- `.product(name: "Linux", package: "linux")`
+- `.package(url: "https://github.com/rule-codes/linux-publications", branch: "main")`
+- `.product(name: "Linux", package: "linux-publications")`
 
 ## Products
 
